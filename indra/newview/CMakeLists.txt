@@ -449,6 +449,7 @@ set(viewer_SOURCE_FILES
     llfloaterslapptest.cpp
     llfloatersnapshot.cpp
     llfloaterspellchecksettings.cpp
+    llfloaterstlimport.cpp
     llfloatertelehub.cpp
     llfloatertestinspectors.cpp
     llfloatertestlistview.cpp
@@ -747,6 +748,7 @@ set(viewer_SOURCE_FILES
     llstartup.cpp
     llstartuplistener.cpp
     llstatusbar.cpp
+    llstlimport.cpp
     llstylemap.cpp
     llsurface.cpp
     llsurfacepatch.cpp

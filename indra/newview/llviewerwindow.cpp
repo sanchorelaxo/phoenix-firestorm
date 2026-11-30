@@ -26,6 +26,8 @@
 
 #include "llviewerprecompiledheaders.h"
 #include "llviewerwindow.h"
+#include "llfloaterstlimport.h"
+#include "llstlimport.h"
 
 
 // system library includes
@@ -1424,6 +1426,24 @@ bool LLViewerWindow::handleMiddleMouseDown(LLWindow *window,  LLCoordGL pos, MAS
 LLWindowCallbacks::DragNDropResult LLViewerWindow::handleDragNDrop( LLWindow *window, LLCoordGL pos, MASK mask, LLWindowCallbacks::DragNDropAction action, std::string data)
 {
     LLWindowCallbacks::DragNDropResult result = LLWindowCallbacks::DND_NONE;
+
+    // <FS:STL> OpenSim STL drag-and-drop import
+    if (LLSTLImport::isSTLFile(data))
+    {
+        if (action != LLWindowCallbacks::DNDA_DROPPED)
+        {
+            // Only the final drop triggers an import; ignore track/hover events.
+            return LLWindowCallbacks::DND_NONE;
+        }
+        if (!LLSTLImport::isInConfiguredRegion())
+        {
+            LL_WARNS("STLImport") << "Ignoring .stl drop outside configured region" << LL_ENDL;
+            return LLWindowCallbacks::DND_NONE;
+        }
+        LLFloaterSTLImport::show(data);
+        return LLWindowCallbacks::DND_MOVE;
+    }
+    // </FS:STL>
 
     const bool prim_media_dnd_enabled = gSavedSettings.getBOOL("PrimMediaDragNDrop");
     const bool slurl_dnd_enabled = gSavedSettings.getBOOL("SLURLDragNDrop");

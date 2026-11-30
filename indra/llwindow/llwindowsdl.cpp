@@ -1482,6 +1482,19 @@ SDL_AppResult LLWindowSDL::handleEvent(const SDL_Event& event, bool app_has_focu
             }
             break;
         }
+        case SDL_EVENT_DROP_FILE:
+        {
+            // <FS:STL> OpenSim STL drag-and-drop import: forward the dropped
+            // file path to the viewer, which decides whether to import it.
+            // (case-insensitive .stl check happens in LLViewerWindow.)
+            if (event.drop.data != nullptr)
+            {
+                mCallbacks->handleDragNDrop(this, LLCoordGL(0, 0), MASK_NONE,
+                                            LLWindowCallbacks::DNDA_DROPPED,
+                                            std::string(event.drop.data));
+            }
+            break;
+        }
         default:
             LLGameControl::handleEvent(event, app_has_focus);
             break;

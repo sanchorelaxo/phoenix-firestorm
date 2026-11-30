@@ -10451,6 +10451,39 @@ Change of this parameter will affect the layout of buttons in notification toast
 		<key>Value</key>
 		<integer>1</integer>
 	</map>
+    <key>STLImportPython</key>
+    <map>
+      <key>Comment</key>
+      <string>Path to the Python interpreter used for the OpenSim STL drag-and-drop import pipeline.</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>String</string>
+      <key>Value</key>
+      <string></string>
+    </map>
+    <key>STLImportPipelinePath</key>
+    <map>
+      <key>Comment</key>
+      <string>Path to stl_drop_import.py, the OpenSim STL import pipeline entry point.</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>String</string>
+      <key>Value</key>
+      <string></string>
+    </map>
+    <key>STLImportRegion</key>
+    <map>
+      <key>Comment</key>
+      <string>Region name (or distinctive substring) that gates OpenSim STL imports. Case-insensitive.</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>String</string>
+      <key>Value</key>
+      <string>Ariadne</string>
+    </map>
     <key>PrimMediaMaxRetries</key>
     <map>
       <key>Comment</key>
