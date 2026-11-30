@@ -851,7 +851,7 @@ LLPanel* LLPanel::createFactoryPanel(const std::string& name)
         const LLCallbackMap::map_t* factory_map = *itor;
 
         // Look up this panel's name in the map.
-        LLCallbackMap::map_const_iter_t iter = factory_map->find( name );
+        auto iter = factory_map->find( name );
         if (iter != factory_map->end())
         {
             // Use the factory to create the panel, instead of using a default LLPanel.

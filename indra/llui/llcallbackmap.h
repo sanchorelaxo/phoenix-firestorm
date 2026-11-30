@@ -40,8 +40,6 @@ public:
     typedef std::function<void* (void* data)> callback_t;
 
     typedef std::unordered_map<std::string, LLCallbackMap> map_t;
-    typedef map_t::iterator map_iter_t;
-    typedef map_t::const_iterator map_const_iter_t;
 
     template <class T>
     static void* buildPanel(void* data)
