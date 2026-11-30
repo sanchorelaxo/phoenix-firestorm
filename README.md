@@ -4,6 +4,10 @@
 
 This repository contains the official source code for the Firestorm viewer.
 
+## Dragging and dropping a 3d model file (STL) into your opensimulator world in Firestorm viewer:
+
+![Dragging and dropping a 3d model file (STL) into your opensimulator world in Firestorm viewer](assets/drag-drop-stl-opensim-firestorm.gif)
+
 ## Open Source
 
 Firestorm is a third party viewer derived from the official [Second Life](https://github.com/secondlife/viewer) client. The client codebase has been open source since 2007 and is available under the LGPL license.
